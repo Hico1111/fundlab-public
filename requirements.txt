@@ -1,0 +1,10 @@
+akshare==1.20.97
+streamlit==1.69.0
+pandas==2.3.3
+numpy==2.2.6
+plotly==6.5.0
+scipy==1.16.3
+scikit-learn==1.7.2
+lightgbm==4.7.0
+PyPortfolioOpt==1.6.0
+quantstats==0.0.86

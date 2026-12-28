@@ -1,0 +1,47 @@
+{
+  "checked": "2026-12-28 17:28",
+  "funds": {
+    "华夏沪深300ETF联接A": {
+      "code": "000051",
+      "asof": "2026-12-25",
+      "status": "公开净值",
+      "differences": 0
+    },
+    "嘉实中证500ETF联接A": {
+      "code": "000008",
+      "asof": "2026-12-25",
+      "status": "公开净值",
+      "differences": 1
+    },
+    "华夏纯债债券A": {
+      "code": "000015",
+      "asof": "2026-12-25",
+      "status": "公开净值",
+      "differences": 16
+    },
+    "华安黄金ETF联接A": {
+      "code": "000216",
+      "asof": "2026-12-25",
+      "status": "公开净值",
+      "differences": 0
+    },
+    "摩根纳斯达克100指数(QDII)人民币A": {
+      "code": "019172",
+      "asof": "2026-12-24",
+      "status": "公开净值",
+      "differences": 8
+    },
+    "摩根标普500指数(QDII)人民币A": {
+      "code": "017641",
+      "asof": "2026-12-24",
+      "status": "公开净值",
+      "differences": 11
+    },
+    "广发恒生科技ETF联接(QDII)A": {
+      "code": "012804",
+      "asof": "2026-12-25",
+      "status": "公开净值",
+      "differences": 1
+    }
+  }
+}

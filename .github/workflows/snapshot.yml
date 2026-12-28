@@ -1,0 +1,55 @@
+name: 公开净值与模型周报
+on:
+  schedule:
+    # UTC 周一至周五，对应北京时间 16:37 和 22:37
+    - cron: '37 8 * * 1-5'
+    - cron: '37 14 * * 1-4'
+    - cron: '37 14 * * 5'
+  workflow_dispatch:
+    inputs:
+      train:
+        description: 同时重新训练
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: fundlab-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: 安装依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgomp1
+          python -m pip install -r requirements.txt
+      - name: 采集与周五晚间训练
+        env:
+          TRAIN: ${{ (github.event.schedule == '37 14 * * 5' || inputs.train == true) && 'true' || 'false' }}
+        run: python refresh.py
+      - name: 离线验收与隐私检查
+        run: |
+          python -m unittest -v test_lab test_snapshot
+          python check_public.py
+      - name: 只提交数据清单中的公开文件
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/index.json data/model.json
+          python -c 'import json,subprocess; [subprocess.run(["git","add","--","data/"+v["code"]+".csv"],check=True) for v in json.load(open("data/index.json"))["funds"].values()]'
+          if ! git diff --cached --quiet; then
+            git commit -m "更新公开基金净值与研究快照"
+            git push origin HEAD:main
+          fi
+      - name: 标记部分更新失败
+        run: |
+          test ! -e data/training_failed.tmp && test ! -e data/partial.tmp
